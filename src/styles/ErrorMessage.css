@@ -1,0 +1,19 @@
+
+.error-message {
+  margin: 60px auto;
+  padding: 30px;
+  max-width: 600px;
+  text-align: center;
+  background: #fff0f0;
+  border-radius: 12px;
+  color: #b83232;
+}
+
+.error-message h3 {
+  margin-bottom: 12px;
+}
+
+.error-message p {
+  color: #755555;
+  line-height: 1.6;
+}
