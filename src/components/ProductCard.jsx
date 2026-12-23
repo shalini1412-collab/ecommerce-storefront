@@ -9,7 +9,7 @@ function ProductCard({ product }) {
   return (
     <div className="product-card">
       <Link to={`/product/${product.id}`} className="product-image-link">
-        <img src={product.image} alt={product.title} />
+        <img src={product.thumbnail} alt={product.title} />
       </Link>
 
       <div className="product-info">
@@ -20,8 +20,7 @@ function ProductCard({ product }) {
         </p>
 
         <p className="product-rating">
-          ⭐ {product.rating?.rate ?? "N/A"} 
-          ({product.rating?.count ?? 0} reviews)
+          ⭐ {product.rating ?? "N/A"}
         </p>
 
         <button onClick={() => addToCart(product)}>

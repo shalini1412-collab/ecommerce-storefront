@@ -1,6 +1,10 @@
 
 import { useEffect, useState } from "react";
-import { getAllProducts, getCategories, getProductsByCategory } from "../services/productService";
+import {
+  getAllProducts,
+  getCategories,
+  getProductsByCategory,
+} from "../services/api";
 import ProductCard from "../components/ProductCard";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
@@ -41,28 +45,20 @@ function Home() {
   const handleCategoryChange = async (selectedCategory) => {
     setCategory(selectedCategory);
 
-    if (selectedCategory === "all") {
-      try {
-        setLoading(true);
-        setError("");
-        const data = await getAllProducts();
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      try {
-        setLoading(true);
-        setError("");
-        const data = await getProductsByCategory(selectedCategory);
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
+    try {
+      setLoading(true);
+      setError("");
+
+      const data =
+        selectedCategory === "all"
+          ? await getAllProducts()
+          : await getProductsByCategory(selectedCategory);
+
+      setProducts(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -106,7 +102,10 @@ function Home() {
           ))}
         </select>
 
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+        >
           <option value="default">Default Sorting</option>
           <option value="low">Price: Low to High</option>
           <option value="high">Price: High to Low</option>
