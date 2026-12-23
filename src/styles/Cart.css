@@ -1,4 +1,4 @@
-
+```css
 .cart-container {
   padding: 40px 7%;
 }
@@ -42,10 +42,12 @@
 
 .cart-summary button {
   padding: 13px;
+  border: none;
   border-radius: 8px;
   background: #6554d9;
   color: white;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .cart-summary button:hover {
@@ -82,8 +84,91 @@
   border-radius: 8px;
 }
 
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.checkout-form h2 {
+  margin-bottom: 8px;
+}
+
+.checkout-form label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: #6554d9;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+}
+
+.checkout-form button {
+  margin-top: 10px;
+}
+
+.order-success {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 50px 25px;
+  text-align: center;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f8ed;
+  color: #20a45b;
+  border-radius: 50%;
+  font-size: 35px;
+}
+
+.order-success h1 {
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+.order-success p {
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.order-success .continue-shopping {
+  margin-top: 20px;
+}
+
 @media (max-width: 750px) {
   .cart-content {
     grid-template-columns: 1fr;
   }
+
+  .cart-container {
+    padding: 25px 5%;
+  }
 }
+```
